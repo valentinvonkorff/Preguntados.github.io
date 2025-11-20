@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Ruleta Trivia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Pantalla de Inicio -->
+    <div id="pantalla-inicio" class="pantalla activa">
+        <h1>Trivia de Ruleta</h1>
+        <p>Selecciona el modo de juego y presiona "Empezar" para jugar.</p>
+        <div class="configuracion-juego">
+            <label for="modo-juego">Jugadores:</label>
+            <select id="modo-juego">
+                <option value="1">1 Jugador</option>
+                <option value="2">2 Jugadores</option>
+            </select>
+        </div>
+        <button id="btn-empezar">Empezar Juego</button>
+    </div>
+
+    <!-- Pantalla Principal del Juego -->
+    <div id="pantalla-juego" class="pantalla">
+        <div id="info-juego">
+            <div id="info-turno">Turno del Jugador 1</div>
+            <div class="marcador-container">
+                <div class="marcador" id="marcador-j1">
+                    <img src="img/avatar_gaucho.webp" class="avatar" alt="Avatar J1">
+                    <span>P1: <span id="puntaje-j1">0</span></span>
+                </div>
+                <div class="marcador" id="marcador-j2">
+                    <img src="img/avatar_oficinista.webp" class="avatar" alt="Avatar J2">
+                    <span>P2: <span id="puntaje-j2">0</span></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- La ruleta se representa con un botón para simplificar -->
+        <div id="contenedor-ruleta">
+            <div class="contenedor-ruleta-visual">
+                <img id="ruleta-puntero" src="img/puntero.webp" alt="Puntero">
+                <div id="ruleta-img"> <!-- Ahora es un div que contiene las secciones -->
+                    <div class="seccion" id="seccion-heladera"></div>
+                    <div class="seccion" id="seccion-corona"></div>
+                    <div class="seccion" id="seccion-isla"></div>
+                    <div class="seccion" id="seccion-fierro"></div>
+                </div>
+            </div>
+            <p id="resultado-ruleta"></p>
+            <div id="opciones-corona" class="oculto"></div>
+            <button id="btn-girar-ruleta">Girar Ruleta</button>
+        </div>
+
+        <!-- Contenedor de la Pregunta -->
+        <div id="contenedor-pregunta" class="oculto">
+            <div id="info-pregunta">
+                <span id="categoria-pregunta">Categoría</span>
+                <span id="temporizador">15</span>
+            </div>
+            <h2 id="texto-pregunta">Aquí va la pregunta...</h2>
+            <div id="opciones-respuesta">
+                <!-- Las opciones se generarán con JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla Final -->
+    <div id="pantalla-final" class="pantalla">
+        <h1>¡Juego Terminado!</h1>
+        <p id="mensaje-ganador"></p>
+        <div id="puntaje-final"></div>
+        <button id="btn-jugar-otra-vez">Jugar de Nuevo</button>
+        
+        <h2>Ranking Top 5</h2>
+        <ol id="ranking-lista"></ol>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+/* --- Estilos Generales y Variables --- */
+:root {
+    --color-principal: #4a148c;
+    --color-secundario: #ffab00;
+    --color-texto: #ffffff;
+    --color-fondo: #1a0033;
+    --color-correcto: #4caf50;
+    --color-incorrecto: #f44336;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* Imagen de fondo - ¡CAMBIA LA URL! */
+    background-image: url('img/fondoPrincipal.webp');
+    background-size: cover;
+    transition: background-image 0.5s ease-in-out;
+}
+
+/* --- FONDOS TEMÁTICOS --- */
+body.tema-la-isla-desierta { background-image: url('img/laIslaDesierta.webp'); }
+body.tema-cuánto-vale-una-heladera { background-image: url('img/cuantoValeUnaHeladera.webp'); }
+body.tema-martín-fierro { background-image: url('img/martinFierro.webp'); }
+
+
+/* --- Estructura de Pantallas --- */
+.pantalla {
+    display: none; /* Oculta todas las pantallas por defecto */
+    width: 100%;
+    max-width: 600px;
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.pantalla.activa {
+    display: block; /* Muestra solo la pantalla activa */
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* --- Títulos y Texto --- */
+h1 {
+    font-size: 2.5rem;
+    color: var(--color-secundario);
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 1.2rem;
+}
+
+/* --- Botones y Controles --- */
+button {
+    background-color: var(--color-principal);
+    color: var(--color-texto);
+    border: 2px solid var(--color-secundario);
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+}
+
+button:hover:not(:disabled) {
+    background-color: var(--color-secundario);
+    color: var(--color-principal);
+}
+
+button:disabled {
+    background-color: #555;
+    border-color: #777;
+    cursor: not-allowed;
+}
+
+select {
+    font-size: 1.1rem;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* --- Pantalla de Juego --- */
+#info-juego {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+#info-turno {
+    background-color: var(--color-secundario);
+    color: var(--color-principal);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.marcador-container {
+    display: flex;
+    gap: 20px;
+}
+
+.marcador {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--color-secundario);
+}
+
+#marcador-j2 {
+    display: none; /* Oculto por defecto, se muestra en modo 2 jugadores */
+}
+
+.contenedor-ruleta-visual { /* Ahora solo contiene la imagen y el puntero */
+    position: relative;
+    width: 350px;
+    height: 350px;
+    margin: 0 auto 20px auto;
+}
+
+#ruleta-img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid #fff;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    transition: transform 5s cubic-bezier(0.25, 0.1, 0.25, 1); /* Animación de giro suave */
+    transform-origin: center; /* Asegura que la ruleta gire sobre su propio eje */
+}
+
+.seccion {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    transform-origin: 100% 100%;
+    display: flex;
+    align-items: center; /* Centramos el contenido (la imagen) */
+    justify-content: center;
+    font-weight: bold;
+    font-size: 14px;
+    box-sizing: border-box;
+    /* Estilos para la imagen de fondo */
+    background-size: 80%; /* Ajusta el tamaño de la imagen para que quepa bien */
+    background-position: 75% 75%; /* Centra la imagen dentro del área visible del triángulo */
+    background-repeat: no-repeat;
+}
+
+/* Asignamos colores y posición a cada sección */
+#seccion-heladera { background-color: #00a8e8; transform: rotate(0deg) skewY(0deg); background-image: url('img/icon-heladera.png'); }
+#seccion-corona   { background-color: #ffd700; transform: rotate(90deg) skewY(0deg); background-image: url('img/icon-corona.png'); }
+#seccion-isla     { background-color: #2ecc71; transform: rotate(180deg) skewY(0deg); background-image: url('img/icon_isla.png'); }
+#seccion-fierro   { background-color: #e67e22; transform: rotate(270deg) skewY(0deg); background-image: url('img/icon_fierro.png'); }
+
+/* Pseudo-elemento para aplicar opacidad solo a la imagen de fondo, no al texto */
+.seccion::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: inherit; /* Hereda todo el background de .seccion */
+    opacity: 0.4; /* Hacemos la imagen de fondo un poco transparente */
+    z-index: -1; /* Lo ponemos detrás del contenido (el span) */
+}
+
+
+#ruleta-puntero {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: -20px;
+    width: 50px;
+    z-index: 10;
+}
+
+#resultado-ruleta {
+    font-size: 1.5rem;
+    color: var(--color-secundario);
+    margin-top: 15px;
+    font-weight: bold;
+    min-height: 30px;
+}
+
+#opciones-corona {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+/* --- Contenedor de Pregunta --- */
+#info-pregunta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+#temporizador {
+    font-weight: bold;
+    font-size: 1.5rem;
+    color: var(--color-secundario);
+}
+
+#opciones-respuesta {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-opcion {
+    width: 100%;
+    margin: 0;
+    background-color: var(--color-principal);
+    border: 2px solid var(--color-texto);
+}
+
+.btn-opcion.correcto {
+    background-color: var(--color-correcto);
+    border-color: var(--color-texto);
+}
+
+.btn-opcion.incorrecto {
+    background-color: var(--color-incorrecto);
+    border-color: var(--color-texto);
+}
+
+/* --- Pantalla Final --- */
+#puntaje-final {
+    font-size: 1.5rem;
+    margin: 20px 0;
+}
+
+#ranking-lista {
+    list-style-type: decimal;
+    padding-left: 40px;
+    text-align: left;
+    font-size: 1.2rem;
+}
+
+#ranking-lista li {
+    margin-bottom: 10px;
+}
+
+
+/* --- Responsive para Celulares --- */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    
+    .pantalla {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    p, select, button {
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    button {
+        padding: 12px 24px;
+    }
+
+    .btn-opcion {
+        font-size: 1.1rem;
+        padding: 15px 10px;
+    }
+
+    #info-juego {
+        font-size: 1rem;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .marcador-container {
+        width: 100%;
+        justify-content: space-around;
+    }
+
+    .contenedor-ruleta-visual {
+        width: 300px; /* Un poco más grande para mejor visibilidad */
+        height: 300px;
+    }
+}
